@@ -67,4 +67,10 @@ public class Terrain {
     public List<Reservation> reservations() {
         return List.copyOf(listeReservations);
     }
+    // Supprime la réservation si elle existe sinon lance une exception
+    public void annuler(Reservation reservation) {
+    if (!listeReservations.remove(reservation)) {
+        throw new IllegalArgumentException("Réservation inconnue");
+    }
+}
 }
