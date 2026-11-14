@@ -72,5 +72,17 @@ public class Terrain {
     if (!listeReservations.remove(reservation)) {
         throw new IllegalArgumentException("Réservation inconnue");
     }
+
+    //calcule la recette totale des reservations en cours 
+    Montant recette(){
+        Montant total=Montant.ZERO;
+
+        for (Reservation reservation : listeReservations){
+            total=total.plus(reservation.prix());
+        }
+        return total;
+
+
+    }
 }
-}
+
