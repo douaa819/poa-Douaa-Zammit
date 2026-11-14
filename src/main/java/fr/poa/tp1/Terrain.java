@@ -69,12 +69,13 @@ public class Terrain {
     }
     // Supprime la réservation si elle existe sinon lance une exception
     public void annuler(Reservation reservation) {
-    if (!listeReservations.remove(reservation)) {
+        if (!listeReservations.remove(reservation)) {
         throw new IllegalArgumentException("Réservation inconnue");
+        }
     }
 
     //calcule la recette totale des reservations en cours 
-    Montant recette(){
+    public Montant recette(){
         Montant total=Montant.ZERO;
 
         for (Reservation reservation : listeReservations){
