@@ -2,30 +2,30 @@
 /*
  * ZAMMIT Douaa — N° étudiant : 82603516
  */
-
 package fr.poa.tp1;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class Terrain {
 
-    // Code unique permettant d'identifier le terrain
     private final String code;
+    private final List<Reservation> listeReservations;
 
-    // Constructeur : vérifie que le code est obligatoire
     public Terrain(String code) {
         if (code == null) {
             throw new NullPointerException("Le code du terrain est obligatoire");
         }
+
         this.code = code;
+        this.listeReservations = new ArrayList<>();
     }
 
-    // Retourne le code du terrain
     public String code() {
         return this.code;
     }
 
-    // Compare deux terrains selon leur code
     @Override
     public boolean equals(Object autre) {
         if (this == autre) {
@@ -39,9 +39,32 @@ public class Terrain {
         return this.code.equals(terrain.code);
     }
 
-    // Calcule le hashCode à partir du code du terrain
     @Override
     public int hashCode() {
         return Objects.hash(code);
+    }
+
+    // Enregistre une réservation si aucun créneau ne chevauche une réservation existante
+    public Reservation reserver(Joueur joueur, Creneau creneau) {
+
+        Reservation nouvelle = new Reservation(joueur, creneau);
+
+        // Vérifier les réservations déjà présentes.
+        for (Reservation existante : listeReservations) {
+
+            if (existante.creneau().chevauche(creneau)) {
+                throw new CreneauIndisponibleException(code, existante);
+            }
+        }
+
+        // Ajouter la réservation seulement si aucun conflit n'existe
+        listeReservations.add(nouvelle);
+
+        return nouvelle;
+    }
+
+    // Retourne une copie non modifiable de la liste des réservations
+    public List<Reservation> reservations() {
+        return List.copyOf(listeReservations);
     }
 }
