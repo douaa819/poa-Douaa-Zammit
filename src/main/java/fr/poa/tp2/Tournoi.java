@@ -1,50 +1,93 @@
+
+/*
+   * ZAMMIT Douaa — N° étudiant :  82603516
+   */
+
 package fr.poa.tp2;
 
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Queue;
 import java.util.Set;
 
 public class Tournoi {
 
+    // Question 3 : inscriptions
     private List<Equipe> equipes = new ArrayList<>();
     private Set<String> joueursInscrits = new HashSet<>();
 
-    public Tournoi(){
+    // Question 4 : programmation des matchs
+    private Queue<Match> matchsAJouer = new ArrayDeque<>();
+    private List<Resultat> resultats = new ArrayList<>();
+
+    public Tournoi() {
     }
 
-
-    
     public void inscrire(Equipe equipe) {
         if (equipe == null) {
-        throw new NullPointerException("L'équipe est obligatoire");
+            throw new NullPointerException("L'équipe est obligatoire");
         }
 
         if (!equipe.estComplete()) {
-        throw new IllegalStateException("L'équipe doit avoir deux joueurs");
+            throw new IllegalStateException("L'équipe doit avoir deux joueurs");
         }
 
         if (equipes.contains(equipe)) {
-        throw new IllegalStateException("L'équipe est déjà inscrite");
+            throw new IllegalStateException("Cette équipe est déjà inscrite");
         }
 
         for (String joueur : equipe.joueurs()) {
-        if (joueursInscrits.contains(joueur)) {
-            throw new IllegalStateException("Un joueur appartient déjà à une équipe inscrite");
+            if (joueursInscrits.contains(joueur)) {
+                throw new IllegalStateException(
+                    "Un joueur appartient déjà à une équipe inscrite"
+                );
             }
         }
 
-        
         equipes.add(equipe);
         joueursInscrits.addAll(equipe.joueurs());
-
     }
 
-    
-
-    public List<Equipe> equipes(){
+    public List<Equipe> equipes() {
         return List.copyOf(equipes);
-
     }
-    
+
+    // Question 4
+
+    public void programmer(Equipe domicile, Equipe exterieur) {
+        if (!equipes.contains(domicile) || !equipes.contains(exterieur)) {
+            throw new IllegalArgumentException(
+                "Les deux équipes doivent être inscrites"
+            );
+        }
+
+        Match match = new Match(domicile, exterieur);
+        matchsAJouer.add(match);
+    }
+
+    public List<Match> matchsAJouer() {
+        return List.copyOf(matchsAJouer);
+    }
+
+    public Resultat jouerProchainMatch(int butsDomicile, int butsExterieur) {
+        if (matchsAJouer.isEmpty()) {
+            throw new IllegalStateException("Aucun match à jouer");
+        }
+
+        Match match = matchsAJouer.peek();
+
+        
+        Resultat resultat = new Resultat(match, butsDomicile, butsExterieur);
+
+        matchsAJouer.poll();
+        resultats.add(resultat);
+
+        return resultat;
+    }
+
+    public List<Resultat> resultats() {
+        return List.copyOf(resultats);
+    }
 }
