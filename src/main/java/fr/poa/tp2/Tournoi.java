@@ -9,8 +9,10 @@ import java.util.ArrayList;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.TreeMap;
 
 public class Tournoi {
 
@@ -90,4 +92,39 @@ public class Tournoi {
     public List<Resultat> resultats() {
         return List.copyOf(resultats);
     }
+
+    //Question 5 
+
+    public Map<String, Integer> points() {
+
+        // Les équipes commencent toutes avec 0 point
+        Map<String, Integer> classement = new TreeMap<>();
+
+        for (Equipe equipe : equipes) {
+            classement.put(equipe.nom(), 0);
+        }
+
+        // Ajouter les points obtenus dans chaque match joué
+        for (Resultat resultat : resultats) {
+
+            Equipe domicile = resultat.match().domicile();
+            Equipe exterieur = resultat.match().exterieur();
+
+            int pointsDomicile = resultat.pointsDe(domicile);
+            int pointsExterieur = resultat.pointsDe(exterieur);
+
+            classement.put(domicile.nom(), classement.get(domicile.nom()) + pointsDomicile);
+
+            classement.put(exterieur.nom(), classement.get(exterieur.nom()) + pointsExterieur);
+        }
+
+        return classement;
+    }
+
 }
+
+
+    
+
+
+
