@@ -6,6 +6,7 @@
 package fr.poa.tp2;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.List;
@@ -119,6 +120,42 @@ public class Tournoi {
         }
 
         return classement;
+    }
+
+    public List<LigneDeClassement> classement() {
+
+        List<LigneDeClassement> classement = new ArrayList<>();
+
+        // Récupérer les points de chaque équipe
+        Map<String, Integer> totalPoints = points();
+
+        // Construire une ligne pour chaque équipe inscrite
+        for (Equipe equipe : equipes) {
+
+            int pointsEquipe = totalPoints.get(equipe.nom());
+            int differenceEquipe = 0;
+
+            // Calculer la différence totale de buts
+            for (Resultat resultat : resultats) {
+                if (resultat.match().concerne(equipe)) {
+                    differenceEquipe += resultat.differenceDe(equipe);
+                }
+            }
+
+            classement.add(
+                new LigneDeClassement(
+                    equipe.nom(),
+                    pointsEquipe,
+                    differenceEquipe
+                )
+            );
+        }
+
+        // Trier selon le compareTo de LigneDeClassement
+        Collections.sort(classement);
+
+        // Retourner une liste non modifiable
+        return List.copyOf(classement);
     }
 
 }
