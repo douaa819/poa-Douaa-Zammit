@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.Iterator;
 
 public class Tournoi {
 
@@ -157,6 +158,40 @@ public class Tournoi {
         // Retourner une liste non modifiable
         return List.copyOf(classement);
     }
+
+
+
+    public int declarerForfait(Equipe equipe) {
+
+        // Vérifier que l'équipe est inscrite.
+        if (!equipes.contains(equipe)) {
+            throw new IllegalArgumentException(
+                "Cette équipe n'est pas inscrite"
+            );
+        }
+
+        int nombreSupprime = 0;
+
+        // Parcourir la file avec un Iterator
+        Iterator<Match> iterator = matchsAJouer.iterator();
+
+        while (iterator.hasNext()) {
+
+            Match match = iterator.next();
+
+            // Vérifier si le match concerne l'équipe.
+            if (match.concerne(equipe)) {
+
+                // Supprimer le match en cours.
+                iterator.remove();
+
+                nombreSupprime++;
+            }
+        }
+
+        return nombreSupprime;
+    }
+
 
 }
 
