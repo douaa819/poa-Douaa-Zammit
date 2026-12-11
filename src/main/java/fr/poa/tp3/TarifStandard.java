@@ -1,3 +1,6 @@
+/*
+   * ZAMMIT Douaa — N° étudiant :  82603516
+   */
 package fr.poa.tp3;
 
 public class TarifStandard implements Tarif {
